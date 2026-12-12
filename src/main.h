@@ -11,18 +11,16 @@
 #include <thread>
 #include <vector>
 
-#if defined _android
-	#include <sys/stat.h> // stat64, lstat64()
-#elif defined _ios
-	#include <os/log.h>   // os_log
-	#include <sys/stat.h> // stat64, lstat64()
-#elif defined _linux
-	#include <sys/stat.h> // stat64, lstat64()
+#if defined _ios
+	#include <os/log.h> // os_log
 #elif defined _macosx
 	#include <Foundation/Foundation.h> // NSLog()
-	#include <sys/stat.h>              // stat64, lstat64()
 #elif defined _windows
     #include <windows.h> // DllMain()
+#endif
+
+#if !defined _windows
+	#include <sys/stat.h> // stat64, lstat64()
 #endif
 
 #ifndef LIB_SDL_H
